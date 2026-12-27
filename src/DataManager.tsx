@@ -105,7 +105,7 @@ function validAcademicRegister(data: unknown): data is AcademicRegister {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     return false;
   }
-
+  if (data === null) return false;
   return Object.entries(data).every(([key, value]) => {
     try {
       const parsed = JSON.parse(key);
